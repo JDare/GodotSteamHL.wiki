@@ -1,5 +1,3 @@
-# SteamLobby
-
 ### Connections
 
 These are all the connections emitted from the SteamLobby autoload.
