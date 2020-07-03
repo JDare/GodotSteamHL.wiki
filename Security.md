@@ -8,7 +8,9 @@ register_rset(self, "health", SteamNetwork.PERMISSION.SERVER)
 ```
 
 ### Permissions
-Despite permissions being set when registering RPCs/RSets (SERVER or CLIENT_ALL) with SteamNetwork, this cannot stop that function being invoked locally like native Godots HighLevel Networking would. It is also incredibly unlikely that the situation could arise where a client could actually talk to another client directly as they do not have a direct connection.
+Despite permissions being set when registering RPCs/RSets (SERVER or CLIENT_ALL) with SteamNetwork, this cannot stop that function being invoked locally like native Godots HighLevel Networking would. It maybe worth adding extra checks before branching into code that could potentially be executed on the server. You can use `SteamNetwork.is_server()` to check whether a user should have permission to execute code or not.
+
+With the SERVER or CLIENT_ALL permissions, they are more for future proofing as it is incredibly unlikely that the situation could arise where a client could actually talk to another client directly as they are not connected.
 
 ### Connecting
-As of right now with the current server/client architecture, peers can ONLY connect to the Owner of the lobby. They are the de-facto host/server for the session. The library is designed in mind with them being authoritative over any shared gameplay state.
+As of right now with the current server/client architecture, peers can ONLY connect to the **OWNER** of the Steam lobby. They are the de-facto host/server for the session. The library is designed in mind with them being authoritative over any shared gameplay state.
