@@ -8,6 +8,7 @@ peer_status_updated(steam_id)
 
 ### Functions
 
+#### RPCs
 *The following can be called on clients:*
 
 ```rpc_on_server(caller: Node, method: String, args: Array)```
@@ -27,7 +28,8 @@ func server_shoot(sender_id: int, bad_guy):
     # now update bad_guy state to all peers
 ```
 
----
+***
+
 
 *The following are all designed to be used on the peer acting as the server.*
 
@@ -61,6 +63,9 @@ func client_bad_guy_got_stunned(sender_id, the_bad_guy):
   pass
 ```
 
+***
+
+#### Remote Set (Rset)
 
 ```remote_set(caller: Node, property: String, value)```
 
@@ -75,6 +80,32 @@ func server_update_bad_guy_health(health):
   SteamNetwork.remote_set(self, "bad_guy_health", health)
 ```
 
+***
+
+#### Utility Functions
+```register_rpc(caller: Node, method: String, permission: int)```
+
+Registers a single method to be callable on the current Node by the peer type provided as a permission parameter.
+The permission type can be one of the following: `PERMISSION {SERVER, CLIENT_ALL}`.
+
+
+```register_rpcs(caller: Node, methods: Array)```
+
+Helper function to register multiple RPCs in a single call.
+
+Usage Example:
+```	
+SteamNetwork.register_rpcs(self,
+		[
+			["_server_button_pressed", SteamNetwork.PERMISSION.CLIENT_ALL],
+			["_client_button_pressed", SteamNetwork.PERMISSION.SERVER],
+		]
+	)
+```
+
+```register_rset(caller: Node, property: String, permission: int)```
+
+Similar to register_rpc, this allows a property to be whitelisted to be modified by the network.
 
 ```is_peer_connected(steam_id) -> bool```
 
