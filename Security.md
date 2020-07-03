@@ -1,9 +1,11 @@
 Each RPC and RemoteSet require explicit whitelisting in your code. This is designed to stop peers from sending arbitrary packets to invoke any other methods in your code. Each method/property registered as network available (especially on the server) should expect clients to be sending inappropriate data and handle those cases gracefully.
 
 To whitelist methods and properties, use the appropriate SteamNetwork functions:
-`register_rpc(self, "method_name", SteamNetwork.PERMISSION.SERVER)`
-`register_rpcs(self, [["method_name", SteamNetwork.PERMISSION.SERVER], ["other_method", SteamNetwork.PERMISSION.SERVER]])`
-`register_rset(self, "health", SteamNetwork.PERMISSION.SERVER)`
+```
+register_rpc(self, "method_name", SteamNetwork.PERMISSION.SERVER)
+register_rpcs(self, [["method_name", SteamNetwork.PERMISSION.SERVER], ["other_method", SteamNetwork.PERMISSION.SERVER]])
+register_rset(self, "health", SteamNetwork.PERMISSION.SERVER)
+```
 
 ### Permissions
 Despite permissions being set when registering RPCs/RSets (SERVER or CLIENT_ALL) with SteamNetwork, this cannot stop that function being invoked locally like native Godots HighLevel Networking would. It is also incredibly unlikely that the situation could arise where a client could actually talk to another client directly as they do not have a direct connection.
