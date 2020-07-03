@@ -15,4 +15,4 @@ If the host/lobby owner leaves or disconnects a new user is chosen by Steam to b
 
 1. Upon a new host being selected, all peers immediately reset their internal peer state and close any connections they had to the old host.
 2. The newly selected peer will auto configure itself to be the new server and initialize p2p requests to all remaining peers in the lobby. (following the steps outlined above for each user).
-3. Once all users have reconnected to the new host, all RPCs and Rsets will be automatically configured to work without any changes. You can try this in the lobby example by clicking the "Change Host" button with a different user selected.
+3. Once all users have reconnected to the new host, all RPCs and Rsets will be automatically configured to work without any changes. You can try this in the lobby example by clicking the "Change Host" button with a non-host user selected. Notice how the old host can no longer drag the slider but the new host can.
