@@ -1,0 +1,7 @@
+Each RPC and RemoteSet require explicit whitelisting in your code. This is designed to stop peers from sending arbitrary packets to invoke any other methods in your code. Each method/property registered as network available (especially on the server) should expect clients to be sending inappropriate data and handle those cases gracefully.
+
+### Permissions
+Despite permissions being set when registering RPCs/RSets (SERVER or CLIENT_ALL) with SteamNetwork, this cannot stop that function being invoked locally like native Godots HighLevel Networking would. It is also incredibly unlikely that the situation could arise where a client could actually talk to another client directly as they do not have a direct connection.
+
+### Connecting
+As of right now with the current server/client architecture, peers can ONLY connect to the Owner of the lobby. They are the de-facto host/server for the session. The library is designed in mind with them being authoritative over any shared gameplay state.
