@@ -14,3 +14,5 @@ With the SERVER or CLIENT_ALL permissions, they are more for future proofing as 
 
 ### Connecting
 As of right now with the current server/client architecture, peers can ONLY connect to the **OWNER** of the Steam lobby. They are the de-facto host/server for the session. The library is designed in mind with them being authoritative over any shared gameplay state.
+
+If you would want all client RPCs to be relayed to all other clients by default, you can probably alter the `_execute_rpc` function in `steam_network.gd` to also broadcast the rpc to other clients once its been validated.
