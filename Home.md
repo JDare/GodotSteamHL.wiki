@@ -2,6 +2,7 @@ The following are more in depth documentation to get you started using GodotStea
 
 Docs
 * [Security](https://github.com/JDare/GodotSteamHL/wiki/Security)
+* [Connection Flow & Host Migration](https://github.com/JDare/GodotSteamHL/wiki/Connection-Flow-and-Host-Migration)
 
 Example Scripts
 * [lobby.gd](https://github.com/JDare/GodotSteamHL/blob/master/examples/lobby.gd)
