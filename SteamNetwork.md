@@ -4,6 +4,7 @@ These are all the connections emitted from the SteamNetwork autoload.
 
 ```
 peer_status_updated(steam_id)
+peer_session_failure(steam_id, reason)
 ```
 
 ### Functions
@@ -110,6 +111,10 @@ Similar to register_rpc, this allows a property to be whitelisted to be modified
 ```is_peer_connected(steam_id) -> bool```
 
 Returns whether the peer passed by `steam_id` argument is connected or not
+
+```peers_connected() -> bool```
+
+Returns whether all peers are connected or not
 
 ```get_peer(steam_id) -> Peer```
 
