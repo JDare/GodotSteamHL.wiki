@@ -10,3 +10,4 @@ Example Scripts
 Object Documentation
 * [SteamLobby](https://github.com/JDare/GodotSteamHL/wiki/SteamLobby)
 * [SteamNetwork](https://github.com/JDare/GodotSteamHL/wiki/SteamNetwork)
+* [Path Caching](https://github.com/JDare/GodotSteamHL/wiki/PathCaching)
