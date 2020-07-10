@@ -4,8 +4,32 @@ These are all the connections emitted from the SteamNetwork autoload.
 
 ```
 peer_status_updated(steam_id)
+```
+
+This event is triggered whenever a peers status has changed. This includes its network connection status, so its mostly useful for verifying this peer is still connected. This can be used in combination with all_peers_connected signal to gate lobbies until all players have successfully connected.
+
+```
+all_peers_connected
+```
+
+As its name suggests, this signal is fired when ALL peers have successfully connected to the server. Note this can and usually will be fired multiple times as players come and go in a lobby.
+
+Example flow:
+* Player 1 creates a lobby, `all_peers_connected` will fire
+* Player 1 invites Player 2 `peer_status_updated` will fire
+* Player 2 joins and after a few seconds connects, `all_peers_connected` will fire again
+* Player 1 invites Player 3 `peer_status_updated` will fire
+* Player 3 joins and after a few seconds connects, `all_peers_connected` will fire again
+
+When player 2 first joins, a `peer_status_updated(steam_id)` signal will fire, this is a good opportunity to disable any "start game" buttons or the equivalent until you receive another "all_peers_connected" signal. The example lobby has a showcase of a very rudimentary way to do this.
+
+
+```
 peer_session_failure(steam_id, reason)
 ```
+
+This is called whenever a peer disconnects for some reason, usually due to a technical issue and not a manual disconnect.
+
 
 ### Functions
 
