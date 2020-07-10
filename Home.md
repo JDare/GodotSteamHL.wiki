@@ -4,6 +4,7 @@ Docs
 * [Security](https://github.com/JDare/GodotSteamHL/wiki/Security)
 * [Connection Flow & Host Migration](https://github.com/JDare/GodotSteamHL/wiki/Connection-Flow-and-Host-Migration)
 * [Path Caching](https://github.com/JDare/GodotSteamHL/wiki/Path-Caching)
+* [Serialization](https://github.com/JDare/GodotSteamHL/wiki/Serialization)
 
 Example Scripts
 * [lobby.gd](https://github.com/JDare/GodotSteamHL/blob/master/examples/lobby.gd)
