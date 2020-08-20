@@ -7,6 +7,7 @@ player_joined_lobby(steam_id)
 player_left_lobby(steam_id)
 lobby_created(lobby_id)
 lobby_joined(lobby_id)
+lobby_join_requested(lobby_id)
 lobby_owner_changed(previous_owner, new_owner)
 chat_message_received(sender_steam_id, message)
 ```
